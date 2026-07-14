@@ -7,10 +7,11 @@ import React, { useEffect } from "react";
 import { ActivityIndicator, View, AppState, AppStateStatus } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { useColorScheme } from "nativewind";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { useCurrentUser } from "../hooks/useUserProfile";
 import { connectSocket, disconnectSocket } from "../utils/socket";
 import { ChatProvider } from "../context/ChatContext";
+import { queryClient } from "../utils/queryClient";
 
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
@@ -119,7 +120,7 @@ function InitialLayout() {
   );
 }
 
-export const queryClient = new QueryClient();
+
 
 export default function RootLayout() {
   return (

@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import { getSocket } from "../utils/socket";
 import { useCurrentUser } from "../hooks/useUserProfile";
 import { useAuth } from "@clerk/expo";
-import { queryClient } from "../app/_layout";
+import { queryClient } from "../utils/queryClient";
 
 interface ChatContextProps {
   activeChatId: string | null;
