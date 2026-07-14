@@ -15,6 +15,7 @@ const TwitterIcon = (props) => (
   </svg>
 );
 import { useCurrentUser } from '../hooks/useUserProfile';
+import { Avatar } from './Avatar';
 
 export const Sidebar = () => {
   const { signOut } = useAuth();
@@ -79,11 +80,7 @@ export const Sidebar = () => {
       {currentUser && (
         <div className="hidden mt-4 border-t border-slate-800 pt-4 items-center justify-between px-2 md:flex">
           <div className="flex items-center gap-3">
-            <img
-              src={currentUser.profilePicture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
-              alt="avatar"
-              className="h-10 w-10 rounded-full object-cover border border-slate-700"
-            />
+            <Avatar user={currentUser} size="h-10 w-10" />
             <div className="flex flex-col">
               <span className="text-sm font-bold text-white truncate max-w-[120px]">
                 {currentUser.firstName} {currentUser.lastName}

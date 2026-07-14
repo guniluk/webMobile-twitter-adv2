@@ -5,6 +5,7 @@ import { useCurrentUser } from '../hooks/useUserProfile';
 import { useLikePost, useDeletePost } from '../hooks/usePosts';
 import { formatTimeAgo } from '../utils/formatTimeAgo';
 import { CommentModal } from './CommentModal';
+import { Avatar } from './Avatar';
 
 export const PostItem = ({ post }) => {
   const navigate = useNavigate();
@@ -45,9 +46,6 @@ export const PostItem = ({ post }) => {
     );
   };
 
-  const userAvatar =
-    post.user?.profilePicture ||
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100';
   const fullName = `${post.user?.firstName || ''} ${post.user?.lastName || ''}`;
   const timeAgo = formatTimeAgo(post.createdAt);
 
@@ -57,11 +55,7 @@ export const PostItem = ({ post }) => {
         <div className="flex gap-3">
           {/* User Avatar */}
           <div onClick={handleGoToProfile} className="shrink-0 active:scale-95 transition">
-            <img
-              src={userAvatar}
-              alt="avatar"
-              className="h-10 w-10 rounded-full object-cover border border-slate-800"
-            />
+            <Avatar user={post.user} size="h-10 w-10" />
           </div>
 
           {/* Post Details */}

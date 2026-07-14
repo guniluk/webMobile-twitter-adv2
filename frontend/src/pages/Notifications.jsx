@@ -3,6 +3,7 @@ import { Bell, Heart, MessageCircle, UserPlus, Trash2 } from 'lucide-react';
 import { useNotifications, useDeleteNotification } from '../hooks/useNotifications';
 import { Layout } from '../components/Layout';
 import { formatTimeAgo } from '../utils/formatTimeAgo';
+import { Avatar } from '../components/Avatar';
 
 export default function Notifications() {
   const navigate = useNavigate();
@@ -71,9 +72,6 @@ export default function Notifications() {
           <div className="divide-y divide-slate-800">
             {notifications.map((notification) => {
               const fromUser = notification.from || {};
-              const fromAvatar =
-                fromUser.profilePicture ||
-                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100';
               const fullName = `${fromUser.firstName || ''} ${fromUser.lastName || ''}`.trim() || fromUser.username || '사용자';
 
               return (
@@ -90,11 +88,7 @@ export default function Notifications() {
                   {/* Content Column */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1.5">
-                      <img
-                        src={fromAvatar}
-                        alt="avatar"
-                        className="h-7 w-7 rounded-full object-cover border border-slate-850 shrink-0"
-                      />
+                      <Avatar user={fromUser} size="h-7 w-7" />
                       <span className="font-bold text-sm text-white truncate max-w-[120px] md:max-w-none">
                         {fullName}
                       </span>

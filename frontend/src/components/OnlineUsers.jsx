@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { subscribeOnlineUsers } from '../utils/socket';
 import { MessageSquare, Users, Send } from 'lucide-react';
+import { Avatar } from './Avatar';
 import { useCurrentUser } from '../hooks/useUserProfile';
 import { useApiClient, userApi } from '../utils/api';
 import { useNotificationStore } from '../store/notificationStore';
@@ -100,14 +101,7 @@ export const OnlineUsers = ({ width }) => {
                   onClick={() => navigate(`/user/${user.username}`)}
                   className="flex items-center gap-3 cursor-pointer flex-1 min-w-0"
                 >
-                  <div className="relative shrink-0">
-                    <img
-                      src={user.profilePicture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
-                      alt="avatar"
-                      className="h-10 w-10 rounded-full object-cover border border-slate-700"
-                    />
-                    <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-500 border-2 border-slate-900"></span>
-                  </div>
+                  <Avatar user={user} size="h-10 w-10" />
                   <div className="flex flex-col min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-sm font-bold text-white truncate">

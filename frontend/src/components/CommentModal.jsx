@@ -3,6 +3,7 @@ import { X, Trash2, Send } from 'lucide-react';
 import { useCurrentUser } from '../hooks/useUserProfile';
 import { useComments, useCreateComment, useDeleteComment } from '../hooks/useComments';
 import { formatTimeAgo } from '../utils/formatTimeAgo';
+import { Avatar } from './Avatar';
 
 export const CommentModal = ({ isOpen, onClose, post }) => {
   const { data: currentUser } = useCurrentUser();
@@ -31,10 +32,6 @@ export const CommentModal = ({ isOpen, onClose, post }) => {
     }
   };
 
-  const postAvatar =
-    post.user?.profilePicture ||
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100';
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
       <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
@@ -51,11 +48,7 @@ export const CommentModal = ({ isOpen, onClose, post }) => {
 
         {/* Post Summary */}
         <div className="p-4 border-b border-slate-800 bg-slate-950/20 flex gap-3">
-          <img
-            src={postAvatar}
-            alt="avatar"
-            className="h-10 w-10 rounded-full object-cover shrink-0"
-          />
+          <Avatar user={post.user} size="h-10 w-10" />
           <div>
             <div className="flex items-center gap-1.5 mb-1">
               <span className="font-bold text-sm text-white">
@@ -79,18 +72,11 @@ export const CommentModal = ({ isOpen, onClose, post }) => {
             </div>
           ) : (
             comments.map((comment) => {
-              const commentAvatar =
-                comment.user?.profilePicture ||
-                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100';
               const isOwnComment = currentUser?._id === comment.user?._id;
 
               return (
                 <div key={comment._id} className="flex gap-3 items-start group">
-                  <img
-                    src={commentAvatar}
-                    alt="avatar"
-                    className="h-8 w-8 rounded-full object-cover shrink-0 border border-slate-800"
-                  />
+                  <Avatar user={comment.user} size="h-8 w-8" />
                   <div className="flex-1 min-w-0 bg-slate-850 p-3 rounded-2xl border border-slate-800/40">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <div className="flex items-center gap-1.5 min-w-0">

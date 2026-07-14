@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export const useNotificationStore = create((set) => ({
   unreadSenders: [],
@@ -7,7 +7,9 @@ export const useNotificationStore = create((set) => ({
   setActiveRecipientId: (id) =>
     set((state) => {
       // 대화방에 들어가면 해당 유저의 안 읽은 알림은 즉시 제거
-      const nextUnread = state.unreadSenders.filter((senderId) => senderId !== id);
+      const nextUnread = state.unreadSenders.filter(
+        (senderId) => senderId !== id,
+      );
       return {
         activeRecipientId: id,
         unreadSenders: nextUnread,

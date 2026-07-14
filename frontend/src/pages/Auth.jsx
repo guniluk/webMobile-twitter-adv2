@@ -48,6 +48,20 @@ export default function Auth() {
                     colorText: '#f8fafc',
                     colorTextSecondary: '#94a3b8',
                   },
+                  elements: {
+                    socialButtonsBlockButton: {
+                      backgroundColor: '#ffffff',
+                      color: '#0f172a',
+                      border: '1px solid #e2e8f0',
+                      '&:hover': {
+                        backgroundColor: '#f1f5f9',
+                      }
+                    },
+                    socialButtonsBlockButtonText: {
+                      color: '#0f172a',
+                      fontWeight: '600',
+                    }
+                  }
                 }}
               />
             ) : (
@@ -61,6 +75,20 @@ export default function Auth() {
                     colorText: '#f8fafc',
                     colorTextSecondary: '#94a3b8',
                   },
+                  elements: {
+                    socialButtonsBlockButton: {
+                      backgroundColor: '#ffffff',
+                      color: '#0f172a',
+                      border: '1px solid #e2e8f0',
+                      '&:hover': {
+                        backgroundColor: '#f1f5f9',
+                      }
+                    },
+                    socialButtonsBlockButtonText: {
+                      color: '#0f172a',
+                      fontWeight: '600',
+                    }
+                  }
                 }}
               />
             )}

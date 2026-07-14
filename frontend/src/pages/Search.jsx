@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Search as SearchIcon, UserPlus, UserMinus } from 'lucide-react';
 import { useSearchUsers, useFollowUser, useCurrentUser } from '../hooks/useUserProfile';
 import { Layout } from '../components/Layout';
+import { Avatar } from '../components/Avatar';
 
 export default function Search() {
   const navigate = useNavigate();
@@ -69,11 +70,7 @@ export default function Search() {
                   className="flex items-center justify-between p-4 rounded-2xl bg-slate-900/30 border border-slate-800/60 hover:bg-slate-900/80 transition duration-200 cursor-pointer group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <img
-                      src={user.profilePicture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
-                      alt="avatar"
-                      className="h-11 w-11 rounded-full object-cover border border-slate-700 shrink-0"
-                    />
+                    <Avatar user={user} size="h-11 w-11" />
                     <div className="flex flex-col min-w-0">
                       <span className="font-bold text-sm text-white truncate hover:underline">
                         {user.firstName} {user.lastName}
