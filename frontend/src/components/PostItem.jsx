@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Heart, MessageCircle, Repeat2, Share, Trash2 } from 'lucide-react';
-import { useCurrentUser } from '../hooks/useUserProfile';
-import { useLikePost, useDeletePost } from '../hooks/usePosts';
-import { formatTimeAgo } from '../utils/formatTimeAgo';
-import { CommentModal } from './CommentModal';
-import { Avatar } from './Avatar';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Heart, MessageCircle, Repeat2, Share, Trash2 } from "lucide-react";
+
+import { useCurrentUser } from "../hooks/useUserProfile";
+import { useLikePost, useDeletePost } from "../hooks/usePosts";
+import { formatTimeAgo } from "../utils/formatTimeAgo";
+import { CommentModal } from "./CommentModal";
+import { Avatar } from "./Avatar";
 
 export const PostItem = ({ post }) => {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ export const PostItem = ({ post }) => {
 
   const handleDelete = (e) => {
     e.stopPropagation();
-    if (window.confirm('정말 이 게시글을 삭제하시겠습니까?')) {
+    if (window.confirm("정말 이 게시글을 삭제하시겠습니까?")) {
       deleteMutation.mutate(post._id);
     }
   };
@@ -41,20 +42,23 @@ export const PostItem = ({ post }) => {
     e.stopPropagation();
     const url = `${window.location.origin}/user/${post.user?.username}`;
     navigator.clipboard.writeText(url).then(
-      () => alert('프로필 링크가 클립보드에 복사되었습니다!'),
-      (err) => console.error('Could not copy text: ', err)
+      () => alert("프로필 링크가 클립보드에 복사되었습니다!"),
+      (err) => console.error("Could not copy text: ", err),
     );
   };
 
-  const fullName = `${post.user?.firstName || ''} ${post.user?.lastName || ''}`;
+  const fullName = `${post.user?.firstName || ""} ${post.user?.lastName || ""}`;
   const timeAgo = formatTimeAgo(post.createdAt);
 
   return (
     <>
-      <article className="p-4 bg-slate-900/10 border-b border-slate-800 hover:bg-slate-900/30 transition duration-200 cursor-pointer">
+      <article className="p-4 transition duration-200 border-b cursor-pointer bg-slate-900/10 border-slate-800 hover:bg-slate-900/30">
         <div className="flex gap-3">
           {/* User Avatar */}
-          <div onClick={handleGoToProfile} className="shrink-0 active:scale-95 transition">
+          <div
+            onClick={handleGoToProfile}
+            className="transition shrink-0 active:scale-95"
+          >
             <Avatar user={post.user} size="h-10 w-10" />
           </div>
 
@@ -66,13 +70,15 @@ export const PostItem = ({ post }) => {
                 onClick={handleGoToProfile}
                 className="flex items-center gap-1.5 min-w-0 hover:underline cursor-pointer"
               >
-                <span className="font-bold text-sm text-white truncate max-w-[140px] md:max-w-none">
+                <span className="text-sm font-bold text-white truncate max-w-35 md:max-w-none">
                   {fullName}
                 </span>
-                <span className="text-xs text-slate-500 truncate max-w-[100px] md:max-w-none">
+                <span className="text-xs truncate text-slate-500 max-w-25 md:max-w-none">
                   @{post.user?.username}
                 </span>
-                <span className="text-xs text-slate-650 shrink-0">• {timeAgo}</span>
+                <span className="text-xs text-slate-650 shrink-0">
+                  • {timeAgo}
+                </span>
               </div>
 
               {isOwnPost && (
@@ -81,21 +87,21 @@ export const PostItem = ({ post }) => {
                   className="text-red-500/80 hover:text-red-400 p-1.5 rounded-full hover:bg-red-500/10 active:scale-95 transition"
                   title="삭제"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="w-4 h-4" />
                 </button>
               )}
             </div>
 
             {/* Post Content */}
             {post.content && (
-              <p className="text-sm leading-relaxed text-slate-200 mb-3 whitespace-pre-wrap">
+              <p className="mb-3 text-sm leading-relaxed whitespace-pre-wrap text-slate-200">
                 {post.content}
               </p>
             )}
 
             {/* Post Image */}
             {post.image && (
-              <div className="mb-3 rounded-2xl overflow-hidden border border-slate-800 max-h-96">
+              <div className="mb-3 overflow-hidden border rounded-2xl border-slate-800 max-h-96">
                 <img
                   src={post.image}
                   alt="Post attachment"
@@ -105,21 +111,23 @@ export const PostItem = ({ post }) => {
             )}
 
             {/* Action Row */}
-            <div className="flex justify-between items-center max-w-md mt-2 text-slate-500">
+            <div className="flex items-center justify-between max-w-md mt-2 text-slate-500">
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   setCommentModalOpen(true);
                 }}
-                className="flex items-center gap-2 hover:text-sky-500 transition group"
+                className="flex items-center gap-2 transition hover:text-sky-500 group"
               >
                 <span className="p-2 rounded-full group-hover:bg-sky-500/10">
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="w-4 h-4" />
                 </span>
-                <span className="text-xs">{post.comments ? post.comments.length : 0}</span>
+                <span className="text-xs">
+                  {post.comments ? post.comments.length : 0}
+                </span>
               </button>
 
-              <button className="flex items-center gap-2 hover:text-green-500 transition group">
+              <button className="flex items-center gap-2 transition hover:text-green-500 group">
                 <span className="p-2 rounded-full group-hover:bg-green-500/10">
                   <Repeat2 className="h-4.5 w-4.5" />
                 </span>
@@ -129,22 +137,26 @@ export const PostItem = ({ post }) => {
               <button
                 onClick={handleLike}
                 className={`flex items-center gap-2 transition group ${
-                  isLiked ? 'text-pink-500' : 'hover:text-pink-500'
+                  isLiked ? "text-pink-500" : "hover:text-pink-500"
                 }`}
               >
                 <span className={`p-2 rounded-full group-hover:bg-pink-500/10`}>
-                  <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
+                  <Heart
+                    className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`}
+                  />
                 </span>
-                <span className="text-xs">{post.likes ? post.likes.length : 0}</span>
+                <span className="text-xs">
+                  {post.likes ? post.likes.length : 0}
+                </span>
               </button>
 
               <button
                 onClick={handleShare}
-                className="flex items-center gap-2 hover:text-sky-500 transition group"
+                className="flex items-center gap-2 transition hover:text-sky-500 group"
                 title="공유하기"
               >
                 <span className="p-2 rounded-full group-hover:bg-sky-500/10">
-                  <Share className="h-4 w-4" />
+                  <Share className="w-4 h-4" />
                 </span>
               </button>
             </div>

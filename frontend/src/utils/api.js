@@ -1,9 +1,9 @@
-import axios from 'axios';
-import { useAuth } from '@clerk/clerk-react';
-import { useMemo } from 'react';
+import axios from "axios";
+import { useAuth } from "@clerk/clerk-react";
+import { useMemo } from "react";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
 
 // Create axios instance with clerk token
 export const createApiClient = (getToken) => {
@@ -11,7 +11,7 @@ export const createApiClient = (getToken) => {
     baseURL: API_BASE_URL,
     timeout: 15000,
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
 
@@ -20,10 +20,10 @@ export const createApiClient = (getToken) => {
       try {
         const token = await getToken();
         if (token) {
-          config.headers.set('Authorization', `Bearer ${token}`);
+          config.headers.set("Authorization", `Bearer ${token}`);
         }
       } catch (error) {
-        console.error('API Request Interceptor Error:', error);
+        console.error("API Request Interceptor Error:", error);
       }
       return config;
     },
@@ -39,23 +39,23 @@ export const useApiClient = () => {
 };
 
 export const userApi = {
-  syncUser: (api) => api.post('/users/sync'),
-  getCurrentUser: (api) => api.get('/users/me'),
+  syncUser: (api) => api.post("/users/sync"),
+  getCurrentUser: (api) => api.get("/users/me"),
   getUserProfile: (api, username) => api.get(`/users/profile/${username}`),
-  updateProfile: (api, data) => api.put('/users/profile', data),
+  updateProfile: (api, data) => api.put("/users/profile", data),
   followUser: (api, targetUserId) => api.post(`/users/follow/${targetUserId}`),
   searchUsers: (api, query) => api.get(`/users/search?q=${query}`),
-  getUsersByIds: (api, ids) => api.post('/users/batch', { ids }),
+  getUsersByIds: (api, ids) => api.post("/users/batch", { ids }),
 };
 
 export const postApi = {
   createPost: (api, formData) =>
-    api.post('/posts', formData, {
+    api.post("/posts", formData, {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        "Content-Type": "multipart/form-data",
       },
     }),
-  getPosts: (api) => api.get('/posts'),
+  getPosts: (api) => api.get("/posts"),
   getUserPosts: (api, username) => api.get(`/posts/user/${username}`),
   getUserLikedPosts: (api, username) =>
     api.get(`/posts/user/${username}/liked`),
@@ -72,16 +72,16 @@ export const commentApi = {
 };
 
 export const notificationApi = {
-  getNotifications: (api) => api.get('/notifications'),
+  getNotifications: (api) => api.get("/notifications"),
   deleteNotification: (api, notificationId) =>
     api.delete(`/notifications/${notificationId}`),
 };
 
 export const messageApi = {
   getChatRooms: (api, q) =>
-    api.get('/messages/rooms', { params: q ? { q } : {} }),
+    api.get("/messages/rooms", { params: q ? { q } : {} }),
   getMessages: (api, roomId) => api.get(`/messages/rooms/${roomId}/messages`),
   sendMessage: (api, recipientId, text) =>
-    api.post('/messages/send', { recipientId, text }),
+    api.post("/messages/send", { recipientId, text }),
   deleteChatRoom: (api, roomId) => api.delete(`/messages/rooms/${roomId}`),
 };

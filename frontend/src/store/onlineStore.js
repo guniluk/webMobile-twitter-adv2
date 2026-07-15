@@ -9,5 +9,9 @@ export const useOnlineStore = create((set) => {
 
   return {
     onlineIds: [],
+    onlineUsersData: [],
+    loading: false,
+    setOnlineUsersData: (data) => set({ onlineUsersData: data }),
+    setLoading: (loading) => set({ loading }),
   };
 });

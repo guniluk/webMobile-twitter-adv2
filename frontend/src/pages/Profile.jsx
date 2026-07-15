@@ -47,6 +47,7 @@ export default function Profile() {
   const [lastName, setLastName] = useState("");
   const [bio, setBio] = useState("");
   const [location, setLocation] = useState("");
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     if (userProfile) {
@@ -146,9 +147,15 @@ export default function Profile() {
       <div className="relative">
         {/* Banner */}
         <div className="relative border-b h-44 bg-linear-to-r from-sky-500 to-purple-600 border-slate-800">
-          {userProfile.bannerImage && (
+          {userProfile.bannerImage ? (
             <img
               src={userProfile.bannerImage}
+              alt="banner"
+              className="object-cover w-full h-full"
+            />
+          ) : (
+            <img
+              src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600"
               alt="banner"
               className="object-cover w-full h-full"
             />
@@ -186,13 +193,26 @@ export default function Profile() {
                 {/* Follow Button */}
                 <button
                   onClick={handleFollowToggle}
-                  className={`btn btn-sm rounded-full font-bold px-6 transition ${
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseLeave={() => setIsHovered(false)}
+                  disabled={followMutation.isPending}
+                  className={`btn btn-sm rounded-full font-bold px-6 transition duration-200 ${
                     following
-                      ? "bg-slate-850 hover:bg-red-500/10 hover:text-red-500 border border-slate-750 text-white hover:border-red-500/35"
+                      ? "bg-slate-900 border border-slate-700 text-white hover:bg-red-950/20 hover:text-red-500 hover:border-red-500/40"
                       : "bg-white hover:bg-slate-100 border-none text-slate-950"
-                  }`}
+                  } active:scale-95`}
                 >
-                  {following ? "팔로잉" : "팔로우"}
+                  {followMutation.isPending ? (
+                    <span className="loading loading-spinner loading-xs"></span>
+                  ) : following ? (
+                    isHovered ? (
+                      "언팔로우"
+                    ) : (
+                      "팔로잉"
+                    )
+                  ) : (
+                    "팔로우"
+                  )}
                 </button>
               </>
             )}

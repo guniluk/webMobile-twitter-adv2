@@ -23,7 +23,6 @@ import { getSocket } from "../utils/socket";
 import { formatTimeAgo } from "../utils/formatTimeAgo";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNotificationStore } from "../store/notificationStore";
-import { useOnlineStore } from "../store/onlineStore";
 import { Avatar } from "../components/Avatar";
 
 export default function Messages() {
@@ -38,8 +37,6 @@ export default function Messages() {
   const [searchInputValue, setSearchInputValue] = useState("");
   const [newChatModalOpen, setNewChatModalOpen] = useState(false);
   const [inputText, setInputText] = useState("");
-
-  const onlineIds = useOnlineStore((state) => state.onlineIds);
 
   const setActiveRecipientId = useNotificationStore(
     (state) => state.setActiveRecipientId,
@@ -194,8 +191,6 @@ export default function Messages() {
     }
   };
 
-  const isOnline = (userId) => onlineIds.includes(userId);
-
   return (
     <Layout>
       <div className="flex h-screen min-w-0 bg-slate-950/20 text-slate-100">
@@ -285,7 +280,7 @@ export default function Messages() {
                         <span className="text-sm font-bold text-white truncate max-w-30">
                           {name}
                         </span>
-                        <span className="text-[10px] text-slate-500 shrink-0">
+                        <span className="text-[10px] text-slate-500 shrink-0 transition-opacity duration-150 group-hover:opacity-0">
                           {formatTimeAgo(room.lastMessageAt)}
                         </span>
                       </div>
@@ -303,7 +298,7 @@ export default function Messages() {
                     {/* Delete Room Hover Action */}
                     <button
                       onClick={(e) => handleDeleteRoom(e, room._id)}
-                      className="absolute p-1 transition rounded-full opacity-0 right-3 top-4 text-slate-600 hover:text-red-500 hover:bg-slate-850 group-hover:opacity-100"
+                      className="absolute p-1.5 transition-all duration-150 rounded-full opacity-0 right-3 top-3.5 text-slate-500 hover:text-red-500 hover:bg-slate-800 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto"
                       title="대화방 삭제"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -345,9 +340,6 @@ export default function Messages() {
                   <h3 className="text-sm font-bold text-white truncate">
                     {activeChatUser.firstName} {activeChatUser.lastName}
                   </h3>
-                  <span className="text-[10px] text-slate-500 block">
-                    {isOnline(activeChatUser._id) ? "● 온라인" : "○ 오프라인"}
-                  </span>
                 </div>
               </div>
 
@@ -465,7 +457,7 @@ export default function Messages() {
                 className="p-1.5 rounded-full hover:bg-slate-800 text-slate-400 hover:text-white transition"
               >
                 <X className="w-5 h-5" />{" "}
-                {/* 아, X 아이콘을 위해 lucide X 아이콘 import 필요 */}
+                {/* X 아이콘을 위해 lucide X 아이콘 import 필요 */}
               </button>
             </div>
 
@@ -512,5 +504,3 @@ export default function Messages() {
     </Layout>
   );
 }
-
-// X 아이콘을 import 목록에 추가해야 하므로 나중에 코드 작성 시 import 구문 수정 예정. (이미 import에 X가 있으나 아래에서 New Chat Modal에 닫기 버튼으로 사용)

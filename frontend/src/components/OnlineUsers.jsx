@@ -1,66 +1,14 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { subscribeOnlineUsers } from '../utils/socket';
 import { MessageSquare, Users, Send } from 'lucide-react';
 import { Avatar } from './Avatar';
-import { useCurrentUser } from '../hooks/useUserProfile';
-import { useApiClient, userApi } from '../utils/api';
+import { useOnlineStore } from '../store/onlineStore';
 import { useNotificationStore } from '../store/notificationStore';
 
 export const OnlineUsers = ({ width }) => {
   const navigate = useNavigate();
-  const api = useApiClient();
-  const { data: currentUser } = useCurrentUser();
-  const [onlineIds, setOnlineIds] = useState([]);
-  const [onlineUsersData, setOnlineUsersData] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const onlineUsersData = useOnlineStore((state) => state.onlineUsersData);
+  const loading = useOnlineStore((state) => state.loading);
   const unreadSenders = useNotificationStore((state) => state.unreadSenders);
-  const prevIdsRef = useRef([]);
-
-  // socket에서 실시간으로 온라인 유저 id 목록 구독
-  useEffect(() => {
-    const unsubscribe = subscribeOnlineUsers((users) => {
-      setOnlineIds(users);
-    });
-    return () => unsubscribe();
-  }, []);
-
-  // 온라인 유저 id 목록이 바뀔 때마다 상세 프로필을 조회 (자신 제외)
-  useEffect(() => {
-    const filteredIds = onlineIds.filter((id) => id !== currentUser?._id).sort();
-    
-    // 이전 온라인 아이디들과 배열 원소가 완전히 일치하는지 비교
-    const isSame =
-      prevIdsRef.current.length === filteredIds.length &&
-      prevIdsRef.current.every((val, index) => val === filteredIds[index]);
-
-    if (isSame) return; // 동일하다면 API 호출 스킵
-    prevIdsRef.current = filteredIds;
-
-    const fetchUsers = async () => {
-      if (filteredIds.length === 0) {
-        setOnlineUsersData([]);
-        return;
-      }
-
-      setLoading(true);
-      try {
-        const response = await userApi.getUsersByIds(api, filteredIds);
-        setOnlineUsersData(response.data.users || []);
-      } catch (err) {
-        console.error('Error fetching online user details:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (currentUser && onlineIds.length > 0) {
-      fetchUsers();
-    } else {
-      setOnlineUsersData([]);
-    }
-  }, [onlineIds, currentUser, api]);
 
   const startChat = (user) => {
     navigate(`/messages?recipientId=${user._id}&username=${user.username}&firstName=${user.firstName}&lastName=${user.lastName}`);

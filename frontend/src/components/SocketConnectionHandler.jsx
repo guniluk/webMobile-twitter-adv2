@@ -1,20 +1,37 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/clerk-react";
 import { useQueryClient } from "@tanstack/react-query";
+
 import { useCurrentUser } from "../hooks/useUserProfile";
 import { connectSocket, disconnectSocket, getSocket } from "../utils/socket";
 import { useNotificationStore } from "../store/notificationStore";
+import { useApiClient, userApi } from "../utils/api";
+import { useOnlineStore } from "../store/onlineStore";
 
 export default function SocketConnectionHandler({ children }) {
   const { isSignedIn } = useAuth();
   const queryClient = useQueryClient();
   const { data: currentUser } = useCurrentUser();
+  const api = useApiClient();
+
   const addUnreadSender = useNotificationStore(
     (state) => state.addUnreadSender,
   );
   const activeRecipientId = useNotificationStore(
     (state) => state.activeRecipientId,
   );
+
+  // Zustand 스토어 바인딩
+  const onlineIds = useOnlineStore((state) => state.onlineIds);
+  const setOnlineUsersData = useOnlineStore((state) => state.setOnlineUsersData);
+  const setLoading = useOnlineStore((state) => state.setLoading);
+  const prevIdsRef = useRef([]);
+
+  // activeRecipientId가 변경될 때 소켓을 끊지 않고 최신 값을 리스너에서 참조하기 위해 ref 사용
+  const activeRecipientIdRef = useRef(activeRecipientId);
+  useEffect(() => {
+    activeRecipientIdRef.current = activeRecipientId;
+  }, [activeRecipientId]);
 
   // 로그인 완료 시 유저 정보 즉시 무효화하여 최신 데이터 로드
   useEffect(() => {
@@ -25,6 +42,43 @@ export default function SocketConnectionHandler({ children }) {
       queryClient.invalidateQueries({ queryKey: ["currentUser"] });
     }
   }, [isSignedIn, queryClient]);
+
+  // 온라인 유저 ID 목록이 변경될 때마다 상세 데이터를 fetch (자신 제외)
+  useEffect(() => {
+    if (!currentUser?._id) {
+      setOnlineUsersData([]);
+      return;
+    }
+
+    const filteredIds = onlineIds.filter((id) => id !== currentUser._id).sort();
+    
+    // 이전 온라인 아이디들과 배열 원소가 완전히 일치하는지 비교
+    const isSame =
+      prevIdsRef.current.length === filteredIds.length &&
+      prevIdsRef.current.every((val, index) => val === filteredIds[index]);
+
+    if (isSame) return; // 동일하다면 API 호출 스킵
+    prevIdsRef.current = filteredIds;
+
+    const fetchUsers = async () => {
+      if (filteredIds.length === 0) {
+        setOnlineUsersData([]);
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await userApi.getUsersByIds(api, filteredIds);
+        setOnlineUsersData(response.data.users || []);
+      } catch (err) {
+        console.error('Error fetching online user details:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUsers();
+  }, [onlineIds, currentUser?._id, api, setOnlineUsersData, setLoading]);
 
   // 로그인 상태 및 유저 정보 로드 완료 시 전역 소켓 연결 관리
   useEffect(() => {
@@ -58,7 +112,7 @@ export default function SocketConnectionHandler({ children }) {
             queryClient.invalidateQueries({ queryKey: ["chatRooms"] });
 
             // 3. 현재 열려 있는 활성 채팅방의 메시지인 경우, 실시간 피드도 무효화하여 자동 갱신
-            if (activeRecipientId === senderId) {
+            if (activeRecipientIdRef.current === senderId) {
               queryClient.invalidateQueries({
                 queryKey: ["chatMessages", data.roomId],
               });
@@ -88,7 +142,6 @@ export default function SocketConnectionHandler({ children }) {
     isSignedIn,
     currentUser?._id,
     addUnreadSender,
-    activeRecipientId,
     queryClient,
   ]);
 
