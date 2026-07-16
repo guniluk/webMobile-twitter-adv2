@@ -19,7 +19,7 @@ import {
   useSendMessage,
   useDeleteChatRoom,
 } from "../../hooks/useMessages";
-import { getSocket, subscribeOnlineUsers } from "../../utils/socket";
+import { getSocket } from "../../utils/socket";
 import { useChat } from "../../context/ChatContext";
 
 import { NewChatModal } from "../../components/NewChatModal";
@@ -65,7 +65,7 @@ const Messages = () => {
     refetch: refetchRooms,
   } = useChatRooms(searchQuery);
 
-  const { activeChatId, setActiveChatId, newChatRecipient, setNewChatRecipient } = useChat();
+  const { activeChatId, setActiveChatId, newChatRecipient, setNewChatRecipient, onlineUsers } = useChat();
   const [isNewChatModalVisible, setIsNewChatModalVisible] = useState(false);
   const [inputText, setInputText] = useState("");
 
@@ -80,7 +80,6 @@ const Messages = () => {
 
   const scrollViewRef = useRef<ScrollView>(null);
   const queryClient = useQueryClient();
-  const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
 
   // 1. 연락처 목록(팔로잉 & 팔로워 교집합 맵) 계산을 useMemo 캐싱 처리하여 렌더링 최적화
   const followingList = useMemo(() => {
@@ -107,13 +106,7 @@ const Messages = () => {
     return Array.from(contactsMap.values());
   }, [currentUser]);
 
-  // 2. 온라인 유저 실시간 구독
-  useEffect(() => {
-    const unsubscribe = subscribeOnlineUsers((users) => {
-      setOnlineUsers(users);
-    });
-    return () => unsubscribe();
-  }, []);
+
 
   // 3. 현재 대화방 소켓 채널 입장/퇴장
   useEffect(() => {

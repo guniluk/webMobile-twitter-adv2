@@ -6,8 +6,8 @@ export default function ProtectedRoute() {
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen bg-slate-950 flex justify-center items-center">
-        <span className="loading loading-spinner loading-lg text-sky-500"></span>
+      <div className="min-h-screen bg-base-100 flex justify-center items-center">
+        <span className="loading loading-spinner loading-lg text-primary"></span>
       </div>
     );
   }

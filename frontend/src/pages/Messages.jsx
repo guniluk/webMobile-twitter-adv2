@@ -193,19 +193,19 @@ export default function Messages() {
 
   return (
     <Layout>
-      <div className="flex h-screen min-w-0 bg-slate-950/20 text-slate-100">
+      <div className="flex h-screen min-w-0 bg-base-100 text-base-content">
         {/* 1. Chat Rooms Column (왼쪽) */}
         <div
           className={`${
             selectedRoomId || activeChatUser ? "hidden md:flex" : "flex"
-          } flex-col w-full md:w-80 shrink-0 border-r border-slate-800 h-full`}
+          } flex-col w-full md:w-80 shrink-0 border-r border-base-300 h-full`}
         >
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-slate-800">
-            <h1 className="text-xl font-black text-white">쪽지</h1>
+          <div className="flex items-center justify-between p-4 border-b border-base-300">
+            <h1 className="text-xl font-black text-base-content">쪽지</h1>
             <button
               onClick={() => setNewChatModalOpen(true)}
-              className="p-2 transition rounded-full hover:bg-slate-800 text-sky-500 active:scale-95"
+              className="p-2 transition rounded-full hover:bg-base-200 text-primary active:scale-95"
               title="새 대화 만들기"
             >
               <MessageSquarePlus className="w-5 h-5" />
@@ -215,7 +215,7 @@ export default function Messages() {
           {/* Search */}
           <form
             onSubmit={handleSearch}
-            className="p-3 border-b border-slate-850"
+            className="p-3 border-b border-base-300"
           >
             <div className="relative">
               <input
@@ -223,14 +223,14 @@ export default function Messages() {
                 placeholder="대화방 및 사용자 검색..."
                 value={searchInputValue}
                 onChange={(e) => setSearchInputValue(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-800 focus:border-sky-500 text-xs text-slate-150 pl-9 pr-8 py-2.5 rounded-full focus:outline-none transition"
+                className="w-full bg-base-200 border border-base-300 focus:border-primary text-xs text-base-content pl-9 pr-8 py-2.5 rounded-full focus:outline-none transition placeholder:text-base-content/60"
               />
-              <Search className="absolute w-4 h-4 left-3 top-3 text-slate-500" />
+              <Search className="absolute w-4 h-4 left-3 top-3 text-base-content/60" />
               {searchInputValue && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
-                  className="absolute right-3 top-2.5 text-xs text-slate-500 hover:text-white"
+                  className="absolute right-3 top-2.5 text-xs text-base-content/75 hover:text-base-content"
                 >
                   취소
                 </button>
@@ -239,15 +239,15 @@ export default function Messages() {
           </form>
 
           {/* Rooms Scroll List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-850">
+          <div className="flex-1 overflow-y-auto divide-y divide-base-300">
             {isRoomsLoading ? (
               <div className="flex justify-center py-10">
-                <span className="loading loading-spinner loading-md text-sky-500"></span>
+                <span className="loading loading-spinner loading-md text-primary"></span>
               </div>
             ) : chatRooms.length === 0 ? (
               <div className="px-6 py-20 text-center">
-                <Mail className="w-10 h-10 mx-auto mb-3 text-slate-700" />
-                <p className="text-xs leading-relaxed text-slate-500">
+                <Mail className="w-10 h-10 mx-auto mb-3 text-base-content/30" />
+                <p className="text-xs leading-relaxed text-base-content/50">
                   대화방이 존재하지 않습니다.
                   <br />
                   새로운 메시지를 작성해보세요!
@@ -265,9 +265,9 @@ export default function Messages() {
                   <div
                     key={room._id}
                     onClick={() => handleSelectRoom(room)}
-                    className={`flex items-center gap-3 p-4 hover:bg-slate-900/40 cursor-pointer transition relative group ${
+                    className={`flex items-center gap-3 p-4 hover:bg-base-200 cursor-pointer transition relative group ${
                       active
-                        ? "bg-slate-900/35 border-l-4 border-sky-500 pl-3"
+                        ? "bg-base-200 border-l-4 border-primary pl-3"
                         : ""
                     }`}
                   >
@@ -277,18 +277,18 @@ export default function Messages() {
                     {/* Meta info */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between mb-1">
-                        <span className="text-sm font-bold text-white truncate max-w-30">
+                        <span className="text-sm font-bold text-base-content truncate max-w-30">
                           {name}
                         </span>
-                        <span className="text-[10px] text-slate-500 shrink-0 transition-opacity duration-150 group-hover:opacity-0">
+                        <span className="text-[10px] text-base-content/60 shrink-0 transition-opacity duration-150 group-hover:opacity-0">
                           {formatTimeAgo(room.lastMessageAt)}
                         </span>
                       </div>
                       <p
                         className={`text-xs truncate ${
                           room.unread
-                            ? "text-white font-bold"
-                            : "text-slate-400"
+                            ? "text-base-content font-bold"
+                            : "text-base-content/75"
                         }`}
                       >
                         {room.lastMessage}
@@ -298,13 +298,13 @@ export default function Messages() {
                     {/* Delete Room Hover Action */}
                     <button
                       onClick={(e) => handleDeleteRoom(e, room._id)}
-                      className="absolute p-1.5 transition-all duration-150 rounded-full opacity-0 right-3 top-3.5 text-slate-500 hover:text-red-500 hover:bg-slate-800 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto"
+                      className="absolute p-1.5 transition-all duration-150 rounded-full opacity-0 right-3 top-3.5 text-base-content/40 hover:text-error hover:bg-base-300 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto"
                       title="대화방 삭제"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                     {room.unread && (
-                      <span className="absolute w-2 h-2 bg-red-500 rounded-full left-2 top-2"></span>
+                      <span className="absolute w-2 h-2 bg-error rounded-full left-2 top-2"></span>
                     )}
                   </div>
                 );
@@ -317,19 +317,19 @@ export default function Messages() {
         <div
           className={`${
             selectedRoomId || activeChatUser ? "flex" : "hidden md:flex"
-          } flex-1 flex-col h-full min-w-0 bg-slate-950/40`}
+          } flex-1 flex-col h-full min-w-0 bg-base-200/20`}
         >
           {activeChatUser ? (
             <div className="relative flex flex-col h-full">
               {/* Detail Header */}
-              <div className="sticky top-0 z-10 flex items-center px-4 py-3 border-b bg-slate-950/70 border-slate-800 backdrop-blur-md">
+              <div className="sticky top-0 z-10 flex items-center px-4 py-3 border-b bg-base-100/80 border-base-300 backdrop-blur-md">
                 {/* Back button (Mobile Only) */}
                 <button
                   onClick={() => {
                     setSelectedRoomId(null);
                     setActiveChatUser(null);
                   }}
-                  className="p-1.5 mr-2 rounded-full hover:bg-slate-800 text-slate-400 hover:text-white md:hidden active:scale-95 transition"
+                  className="p-1.5 mr-2 rounded-full hover:bg-base-200 text-base-content/50 hover:text-base-content md:hidden active:scale-95 transition"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>
@@ -337,7 +337,7 @@ export default function Messages() {
                 {/* Other User Info */}
                 <Avatar user={activeChatUser} size="h-9 w-9" className="mr-3" />
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-bold text-white truncate">
+                  <h3 className="text-sm font-bold text-base-content truncate">
                     {activeChatUser.firstName} {activeChatUser.lastName}
                   </h3>
                 </div>
@@ -347,11 +347,11 @@ export default function Messages() {
               <div className="flex-1 p-4 space-y-4 overflow-y-auto">
                 {isMessagesLoading && selectedRoomId ? (
                   <div className="flex justify-center py-20">
-                    <span className="loading loading-spinner loading-md text-sky-500"></span>
+                    <span className="loading loading-spinner loading-md text-primary"></span>
                   </div>
                 ) : messages.length === 0 ? (
                   <div className="py-20 text-center">
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-base-content/50">
                       아직 메시지가 없습니다. 메시지를 보내 대화를 시작해보세요!
                     </p>
                   </div>
@@ -384,14 +384,14 @@ export default function Messages() {
                           <div
                             className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed wrap-break-word shadow-md ${
                               isMe
-                                ? "bg-sky-500 text-white rounded-br-none"
-                                : "bg-slate-800 text-slate-100 rounded-bl-none border border-slate-700/50"
+                                ? "bg-primary text-primary-content rounded-br-none"
+                                : "bg-base-300 text-base-content rounded-bl-none border border-base-300"
                             }`}
                           >
                             {message.text}
                           </div>
                           <span
-                            className={`text-[9px] text-slate-500 mt-1 ${
+                            className={`text-[9px] text-base-content/65 mt-1 ${
                               isMe ? "text-right" : "text-left"
                             }`}
                           >
@@ -406,22 +406,22 @@ export default function Messages() {
               </div>
 
               {/* Input Footer */}
-              <div className="sticky bottom-0 flex items-center gap-3 p-4 border-t border-slate-800 bg-slate-950/50">
+              <div className="sticky bottom-0 flex items-center gap-3 p-4 border-t border-base-300 bg-base-200/30">
                 <input
                   type="text"
                   placeholder="메시지 입력..."
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                  className="flex-1 px-4 py-3 text-sm transition border rounded-full bg-slate-900 border-slate-850 focus:border-sky-500 text-slate-100 focus:outline-none"
+                  className="flex-1 bg-base-200 border border-base-300 focus:border-primary text-sm text-base-content px-4 py-3 rounded-full focus:outline-none placeholder:text-base-content/60"
                 />
                 <button
                   onClick={handleSend}
                   disabled={!inputText.trim() || sendMessageMutation.isPending}
                   className={`p-3 rounded-full transition active:scale-95 shrink-0 ${
                     inputText.trim()
-                      ? "bg-sky-500 hover:bg-sky-600 text-white"
-                      : "bg-slate-850 text-slate-500 cursor-not-allowed"
+                      ? "bg-primary text-primary-content hover:opacity-90"
+                      : "bg-base-300 text-base-content/30 cursor-not-allowed"
                   }`}
                 >
                   <Send className="h-4.5 w-4.5" />
@@ -430,13 +430,13 @@ export default function Messages() {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center flex-1 p-8 text-center">
-              <div className="p-5 mb-4 border rounded-full bg-slate-900 border-slate-800 animate-bounce">
-                <Mail className="w-10 h-10 text-sky-500" />
+              <div className="p-5 mb-4 border rounded-full bg-base-200 border-base-300 animate-bounce">
+                <Mail className="w-10 h-10 text-primary" />
               </div>
-              <h2 className="mb-1 text-lg font-black text-white">
+              <h2 className="mb-1 text-lg font-black text-base-content">
                 메시지 선택하기
               </h2>
-              <p className="max-w-xs text-xs leading-relaxed text-slate-500">
+              <p className="max-w-xs text-xs leading-relaxed text-base-content/50">
                 기존의 대화창을 선택하거나, 새로운 대화를 시작하여 친구들에게
                 메시지를 보내보세요.
               </p>
@@ -447,17 +447,16 @@ export default function Messages() {
 
       {/* 3. New Chat Modal (새 메시지 대화 상대 선택 모달) */}
       {newChatModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md max-h-[75vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-base-300/60 backdrop-blur-sm" onClick={() => setNewChatModalOpen(false)}>
+          <div className="bg-base-100 border border-base-300 rounded-3xl w-full max-w-md max-h-[75vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200" onClick={(e) => e.stopPropagation()}>
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-slate-800">
-              <h3 className="text-lg font-bold text-white">대화 상대 선택</h3>
+            <div className="flex items-center justify-between p-4 border-b border-base-300">
+              <h3 className="text-lg font-bold text-base-content">대화 상대 선택</h3>
               <button
                 onClick={() => setNewChatModalOpen(false)}
-                className="p-1.5 rounded-full hover:bg-slate-800 text-slate-400 hover:text-white transition"
+                className="p-1.5 rounded-full hover:bg-base-200 text-base-content/50 hover:text-base-content transition"
               >
-                <X className="w-5 h-5" />{" "}
-                {/* X 아이콘을 위해 lucide X 아이콘 import 필요 */}
+                <X className="w-5 h-5" />
               </button>
             </div>
 
@@ -465,8 +464,8 @@ export default function Messages() {
             <div className="flex-1 p-4 space-y-2 overflow-y-auto">
               {!currentUser?.following || currentUser.following.length === 0 ? (
                 <div className="px-4 py-16 text-center">
-                  <AlertCircle className="w-10 h-10 mx-auto mb-3 text-slate-650" />
-                  <p className="text-sm leading-relaxed text-slate-500">
+                  <AlertCircle className="w-10 h-10 mx-auto mb-3 text-base-content/30" />
+                  <p className="text-sm leading-relaxed text-base-content/50">
                     대화할 수 있는 상대가 없습니다.
                     <br />
                     친구들을 먼저 팔로우해 보세요!
@@ -482,14 +481,14 @@ export default function Messages() {
                     <div
                       key={contact._id}
                       onClick={() => handleStartNewChat(contact)}
-                      className="flex items-center gap-3 p-3 transition border cursor-pointer rounded-2xl border-slate-850 hover:bg-slate-900"
+                      className="flex items-center gap-3 p-3 transition border cursor-pointer rounded-2xl border-base-300 hover:bg-base-200"
                     >
                       <Avatar user={contact} size="h-10 w-10" />
                       <div className="flex flex-col min-w-0">
-                        <span className="text-sm font-bold text-white truncate">
+                        <span className="text-sm font-bold text-base-content truncate">
                           {name}
                         </span>
-                        <span className="text-xs truncate text-slate-550">
+                        <span className="text-xs truncate text-base-content/50">
                           @{contact.username}
                         </span>
                       </div>

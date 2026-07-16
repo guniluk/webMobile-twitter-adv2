@@ -9,6 +9,7 @@ export const useNotifications = () => {
       const response = await notificationApi.getNotifications(api);
       return response.data.notifications || [];
     },
+    staleTime: 5000, // 5초 동안 캐시 유지
   });
 };
 

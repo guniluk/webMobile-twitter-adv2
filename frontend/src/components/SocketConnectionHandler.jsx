@@ -23,6 +23,7 @@ export default function SocketConnectionHandler({ children }) {
 
   // Zustand 스토어 바인딩
   const onlineIds = useOnlineStore((state) => state.onlineIds);
+  const setOnlineIds = useOnlineStore((state) => state.setOnlineIds);
   const setOnlineUsersData = useOnlineStore((state) => state.setOnlineUsersData);
   const setLoading = useOnlineStore((state) => state.setLoading);
   const prevIdsRef = useRef([]);
@@ -96,7 +97,16 @@ export default function SocketConnectionHandler({ children }) {
       // 전역 메시지 수신 감지 (온라인 사용자 옆 비행기 아이콘 및 실시간 챗 갱신)
       const socket = getSocket();
       let handleNotification;
+      let handleOnlineUsers;
+
       if (socket) {
+        // 1. 온라인 유저 갱신 리스너 등록
+        handleOnlineUsers = (users) => {
+          setOnlineIds(users);
+        };
+        socket.on("get_online_users", handleOnlineUsers);
+
+        // 2. 알림 리스너 등록
         handleNotification = (data) => {
           const senderId = data.message?.sender?._id;
           if (senderId) {
@@ -127,22 +137,30 @@ export default function SocketConnectionHandler({ children }) {
 
       return () => {
         window.removeEventListener("focus", handleFocus);
-        if (socket && handleNotification) {
-          socket.off(
-            `new_message_notification_${currentUser._id}`,
-            handleNotification,
-          );
+        if (socket) {
+          if (handleOnlineUsers) {
+            socket.off("get_online_users", handleOnlineUsers);
+          }
+          if (handleNotification) {
+            socket.off(
+              `new_message_notification_${currentUser._id}`,
+              handleNotification,
+            );
+          }
         }
         disconnectSocket();
+        setOnlineIds([]); // 오프라인 시 온라인 유저 리스트 초기화
       };
     } else {
       disconnectSocket();
+      setOnlineIds([]);
     }
   }, [
     isSignedIn,
     currentUser?._id,
     addUnreadSender,
     queryClient,
+    setOnlineIds,
   ]);
 
   return children;

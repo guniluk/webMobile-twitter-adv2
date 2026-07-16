@@ -62,7 +62,7 @@ export default function Profile() {
     return (
       <Layout>
         <div className="flex justify-center py-40">
-          <span className="loading loading-spinner loading-lg text-sky-500"></span>
+          <span className="loading loading-spinner loading-lg text-primary"></span>
         </div>
       </Layout>
     );
@@ -72,12 +72,12 @@ export default function Profile() {
     return (
       <Layout>
         <div className="py-40 text-center">
-          <p className="mb-2 font-bold text-slate-500">
+          <p className="mb-2 font-bold text-base-content/40">
             사용자를 찾을 수 없습니다.
           </p>
           <button
             onClick={() => navigate("/")}
-            className="text-sky-500 hover:underline"
+            className="text-primary hover:underline"
           >
             홈으로 돌아가기
           </button>
@@ -122,18 +122,18 @@ export default function Profile() {
   return (
     <Layout>
       {/* Header with Back button */}
-      <header className="sticky top-0 z-10 flex items-center gap-6 px-4 py-3 border-b bg-slate-950/70 border-slate-800 backdrop-blur-md">
+      <header className="sticky top-0 z-10 flex items-center gap-6 px-4 py-3 border-b bg-base-100/80 border-base-300 backdrop-blur-md">
         <button
           onClick={() => navigate(-1)}
-          className="p-2 transition rounded-full hover:bg-slate-800 text-sky-500 active:scale-95"
+          className="p-2 transition rounded-full hover:bg-base-200 text-primary active:scale-95"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>
-          <h1 className="text-lg font-black leading-tight text-white">
+          <h1 className="text-lg font-black leading-tight text-base-content">
             {userProfile.firstName} {userProfile.lastName}
           </h1>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-base-content/70">
             {activeTab === "posts"
               ? `${userPosts.length} 트윗`
               : activeTab === "comments"
@@ -146,7 +146,7 @@ export default function Profile() {
       {/* Profile Info Card */}
       <div className="relative">
         {/* Banner */}
-        <div className="relative border-b h-44 bg-linear-to-r from-sky-500 to-purple-600 border-slate-800">
+        <div className="relative border-b h-44 bg-gradient-to-r from-primary to-secondary border-base-300">
           {userProfile.bannerImage ? (
             <img
               src={userProfile.bannerImage}
@@ -167,14 +167,14 @@ export default function Profile() {
           <Avatar
             user={userProfile}
             size="w-24 h-24"
-            className="border-4 rounded-full border-slate-950 bg-slate-900"
+            className="border-4 rounded-full border-base-100 bg-base-200"
           />
 
           <div className="flex gap-2.5 pb-2">
             {isMe ? (
               <button
                 onClick={() => setEditModalOpen(true)}
-                className="px-5 font-bold text-white border rounded-full btn btn-sm border-slate-700 bg-slate-900 hover:bg-slate-800"
+                className="px-5 font-bold border rounded-full btn btn-sm btn-outline border-base-300 text-base-content hover:bg-base-200"
               >
                 <Edit3 className="h-3.5 w-3.5 mr-1" />
                 프로필 수정
@@ -184,7 +184,7 @@ export default function Profile() {
                 {/* DM Button */}
                 <button
                   onClick={startDirectMessage}
-                  className="border btn btn-circle btn-sm border-slate-700 bg-slate-900 hover:bg-slate-800 text-sky-500"
+                  className="border btn btn-circle btn-sm btn-outline border-base-300 text-primary hover:bg-base-200"
                   title="메시지 보내기"
                 >
                   <MessageSquare className="h-4.5 w-4.5" />
@@ -198,8 +198,8 @@ export default function Profile() {
                   disabled={followMutation.isPending}
                   className={`btn btn-sm rounded-full font-bold px-6 transition duration-200 ${
                     following
-                      ? "bg-slate-900 border border-slate-700 text-white hover:bg-red-950/20 hover:text-red-500 hover:border-red-500/40"
-                      : "bg-white hover:bg-slate-100 border-none text-slate-950"
+                      ? "btn-outline border-base-300 text-base-content hover:btn-error"
+                      : "btn-primary border-none text-primary-content"
                   } active:scale-95`}
                 >
                   {followMutation.isPending ? (
@@ -222,42 +222,42 @@ export default function Profile() {
         {/* User Info Texts */}
         <div className="px-4 mb-6 space-y-3">
           <div>
-            <h2 className="text-xl font-black leading-tight text-white">
+            <h2 className="text-xl font-black leading-tight text-base-content">
               {userProfile.firstName} {userProfile.lastName}
             </h2>
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-base-content/65">
               @{userProfile.username}
             </span>
           </div>
 
           {userProfile.bio && (
-            <p className="text-sm leading-relaxed whitespace-pre-wrap text-slate-350">
+            <p className="text-sm leading-relaxed whitespace-pre-wrap text-base-content/80">
               {userProfile.bio}
             </p>
           )}
 
-          <div className="flex flex-wrap gap-4 text-xs text-slate-500">
+          <div className="flex flex-wrap gap-4 text-xs text-base-content/70">
             {userProfile.location && (
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 shrink-0 text-slate-600" />
+                <MapPin className="w-4 h-4 shrink-0 text-base-content/55" />
                 <span>{userProfile.location}</span>
               </div>
             )}
             <div className="flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 shrink-0 text-slate-600" />
+              <Calendar className="w-4 h-4 shrink-0 text-base-content/55" />
               <span>{formattedJoinedDate()} 가입</span>
             </div>
           </div>
 
           <div className="flex gap-4 text-xs">
-            <span className="text-slate-400">
-              <strong className="mr-1 font-bold text-white">
+            <span className="text-base-content/70">
+              <strong className="mr-1 font-bold text-base-content">
                 {userProfile.following ? userProfile.following.length : 0}
               </strong>
               팔로잉
             </span>
-            <span className="text-slate-400">
-              <strong className="mr-1 font-bold text-white">
+            <span className="text-base-content/70">
+              <strong className="mr-1 font-bold text-base-content">
                 {userProfile.followers ? userProfile.followers.length : 0}
               </strong>
               팔로워
@@ -267,13 +267,13 @@ export default function Profile() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-800">
+      <div className="flex border-b border-base-300">
         <button
           onClick={() => setActiveTab("posts")}
           className={`flex-1 text-center py-3.5 font-bold text-sm transition ${
             activeTab === "posts"
-              ? "text-sky-500 border-b-2 border-sky-500"
-              : "text-slate-500 hover:text-white"
+              ? "text-primary border-b-2 border-primary"
+              : "text-base-content/70 hover:text-base-content"
           }`}
         >
           게시글
@@ -282,8 +282,8 @@ export default function Profile() {
           onClick={() => setActiveTab("comments")}
           className={`flex-1 text-center py-3.5 font-bold text-sm transition ${
             activeTab === "comments"
-              ? "text-sky-500 border-b-2 border-sky-500"
-              : "text-slate-500 hover:text-white"
+              ? "text-primary border-b-2 border-primary"
+              : "text-base-content/70 hover:text-base-content"
           }`}
         >
           댓글
@@ -292,8 +292,8 @@ export default function Profile() {
           onClick={() => setActiveTab("likes")}
           className={`flex-1 text-center py-3.5 font-bold text-sm transition ${
             activeTab === "likes"
-              ? "text-sky-500 border-b-2 border-sky-500"
-              : "text-slate-500 hover:text-white"
+              ? "text-primary border-b-2 border-primary"
+              : "text-base-content/70 hover:text-base-content"
           }`}
         >
           마음에 들어요
@@ -305,14 +305,14 @@ export default function Profile() {
         {activeTab === "posts" ? (
           isPostsLoading ? (
             <div className="flex justify-center py-12">
-              <span className="loading loading-spinner loading-md text-sky-500"></span>
+              <span className="loading loading-spinner loading-md text-primary"></span>
             </div>
           ) : userPosts.length === 0 ? (
-            <div className="py-20 text-center text-slate-500">
+            <div className="py-20 text-center text-base-content/40">
               <p className="text-sm font-semibold">작성한 게시글이 없습니다.</p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-base-300">
               {userPosts.map((post) => (
                 <PostItem key={post._id} post={post} />
               ))}
@@ -321,52 +321,52 @@ export default function Profile() {
         ) : activeTab === "comments" ? (
           isCommentsLoading ? (
             <div className="flex justify-center py-12">
-              <span className="loading loading-spinner loading-md text-sky-500"></span>
+              <span className="loading loading-spinner loading-md text-primary"></span>
             </div>
           ) : userComments.length === 0 ? (
-            <div className="py-20 text-center text-slate-500">
+            <div className="py-20 text-center text-base-content/40">
               <p className="text-sm font-semibold">작성한 댓글이 없습니다.</p>
             </div>
           ) : (
-            <div className="border-t divide-y divide-slate-800/60 border-slate-800">
+            <div className="border-t divide-y divide-base-300 border-base-300">
               {userComments.map((comment) => (
                 <div
                   key={comment._id}
-                  className="p-4 transition duration-200 hover:bg-slate-900/10"
+                  className="p-4 transition duration-200 hover:bg-base-200/50"
                 >
                   {/* Parent Post Preview (흐리게 뒤로 보냄) */}
                   {comment.post ? (
-                    <div className="relative flex gap-3 pl-3 mb-3 border-l-2 border-slate-800">
+                    <div className="relative flex gap-3 pl-3 mb-3 border-l-2 border-base-300">
                       <Avatar
                         user={comment.post.user}
                         size="h-7 w-7"
                         className="opacity-60"
                       />
                       <div className="flex-1 min-w-0 opacity-60">
-                        <div className="flex items-center gap-1.5 mb-0.5 text-[11px] text-slate-500">
-                          <span className="font-bold text-slate-400">
+                        <div className="flex items-center gap-1.5 mb-0.5 text-[11px] text-base-content/60">
+                          <span className="font-bold text-base-content/75">
                             {comment.post.user?.firstName}{" "}
                             {comment.post.user?.lastName}
                           </span>
                           <span>@{comment.post.user?.username}</span>
                         </div>
-                        <p className="text-xs truncate text-slate-400">
+                        <p className="text-xs truncate text-base-content/70">
                           {comment.post.content}
                         </p>
                       </div>
                     </div>
                   ) : (
-                    <div className="mb-2 text-xs italic text-slate-650">
+                    <div className="mb-2 text-xs italic text-base-content/30">
                       삭제된 게시글에 작성된 댓글입니다.
                     </div>
                   )}
 
                   {/* My Comment (박스로 감싸며 강력하게 강조) */}
-                  <div className="flex items-start gap-3 p-4 mt-1 border shadow-sm bg-slate-900/50 border-slate-800/80 rounded-2xl">
+                  <div className="flex items-start gap-3 p-4 mt-1 border shadow-sm bg-base-200/60 border-base-300 rounded-2xl">
                     <Avatar user={comment.user} size="h-10 w-10" />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 mb-1.5 text-xs text-slate-500">
-                        <span className="text-sm font-bold text-white">
+                      <div className="flex items-center gap-1.5 mb-1.5 text-xs text-base-content/70">
+                        <span className="text-sm font-bold text-base-content">
                           {comment.user?.firstName} {comment.user?.lastName}
                         </span>
                         <span>@{comment.user?.username}</span>
@@ -374,12 +374,12 @@ export default function Profile() {
                       </div>
 
                       {comment.post?.user?.username && (
-                        <span className="inline-block text-[10px] bg-sky-500/10 text-sky-400 px-2 py-0.5 rounded-md font-semibold mb-2">
+                        <span className="inline-block text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-md font-semibold mb-2">
                           @{comment.post.user.username} 님에게 답글
                         </span>
                       )}
 
-                      <p className="text-[14.5px] font-medium leading-relaxed text-slate-100 whitespace-pre-wrap">
+                      <p className="text-[14.5px] font-medium leading-relaxed text-base-content whitespace-pre-wrap">
                         {comment.content}
                       </p>
                     </div>
@@ -390,16 +390,16 @@ export default function Profile() {
           )
         ) : isLikesLoading ? (
           <div className="flex justify-center py-12">
-            <span className="loading loading-spinner loading-md text-sky-500"></span>
+            <span className="loading loading-spinner loading-md text-primary"></span>
           </div>
         ) : likedPosts.length === 0 ? (
-          <div className="py-20 text-center text-slate-500">
+          <div className="py-20 text-center text-base-content/40">
             <p className="text-sm font-semibold">
               좋아요를 누른 게시글이 없습니다.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-800">
+          <div className="divide-y divide-base-300">
             {likedPosts.map((post) => (
               <PostItem key={post._id} post={post} />
             ))}

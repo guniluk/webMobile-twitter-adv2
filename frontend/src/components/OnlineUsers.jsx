@@ -17,19 +17,19 @@ export const OnlineUsers = ({ width }) => {
   return (
     <div
       style={{ width: `${width}px`, display: width > 0 ? undefined : 'none' }}
-      className="hidden lg:block shrink-0 border-l border-slate-800 p-6 bg-slate-950/20 h-screen sticky top-0 overflow-y-auto"
+      className="hidden lg:block shrink-0 border-l border-base-300 p-6 bg-base-200/50 h-screen sticky top-0 overflow-y-auto"
     >
       <div className="flex items-center gap-2 mb-6">
-        <Users className="h-5 w-5 text-sky-500" />
-        <h2 className="text-lg font-bold text-white">온라인 사용자</h2>
+        <Users className="h-5 w-5 text-primary" />
+        <h2 className="text-lg font-bold text-base-content">온라인 사용자</h2>
       </div>
 
       {loading && onlineUsersData.length === 0 ? (
         <div className="flex justify-center py-8">
-          <span className="loading loading-spinner loading-md text-sky-500"></span>
+          <span className="loading loading-spinner loading-md text-primary"></span>
         </div>
       ) : onlineUsersData.length === 0 ? (
-        <p className="text-sm text-slate-500 text-center py-8">
+        <p className="text-sm text-base-content/60 text-center py-8">
           현재 온라인 상태인 다른 사용자가 없습니다.
         </p>
       ) : (
@@ -41,8 +41,8 @@ export const OnlineUsers = ({ width }) => {
                 key={user._id}
                 className={`flex items-center justify-between p-3 rounded-xl transition duration-200 relative ${
                   hasUnread
-                    ? 'bg-sky-500/10 border border-sky-500/30 shadow-[0_0_12px_rgba(14,165,233,0.1)]'
-                    : 'bg-slate-900/40 border border-slate-800/50 hover:bg-slate-900'
+                    ? 'bg-primary/10 border border-primary/30 shadow-[0_0_12px_rgba(var(--color-primary),0.1)]'
+                    : 'bg-base-300/40 border border-base-300/50 hover:bg-base-300'
                 }`}
               >
                 <div
@@ -52,16 +52,16 @@ export const OnlineUsers = ({ width }) => {
                   <Avatar user={user} size="h-10 w-10" />
                   <div className="flex flex-col min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-sm font-bold text-white truncate">
+                      <span className="text-sm font-bold text-base-content truncate">
                         {user.firstName} {user.lastName}
                       </span>
                       {hasUnread && (
-                        <span className="inline-flex items-center justify-center text-sky-400 animate-bounce" title="새 메시지 도착">
-                          <Send className="h-3 w-3 fill-sky-400/20 rotate-45" />
+                        <span className="inline-flex items-center justify-center text-primary animate-bounce" title="새 메시지 도착">
+                          <Send className="h-3 w-3 rotate-45" />
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-slate-500 truncate">
+                    <span className="text-xs text-base-content/60 truncate">
                       @{user.username}
                     </span>
                   </div>
@@ -71,8 +71,8 @@ export const OnlineUsers = ({ width }) => {
                   onClick={() => startChat(user)}
                   className={`btn btn-circle btn-sm ${
                     hasUnread
-                      ? 'bg-sky-500 text-white hover:bg-sky-600 border-none shadow-[0_0_8px_rgba(14,165,233,0.4)] animate-pulse'
-                      : 'btn-ghost text-sky-500 hover:bg-sky-500/10'
+                      ? 'btn-primary animate-pulse'
+                      : 'btn-ghost text-primary hover:bg-primary/10'
                   } active:scale-95`}
                   title={hasUnread ? "새 메시지 확인하기" : "메시지 보내기"}
                 >
@@ -90,4 +90,3 @@ export const OnlineUsers = ({ width }) => {
     </div>
   );
 };
-

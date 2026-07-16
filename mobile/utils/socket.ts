@@ -10,18 +10,6 @@ const SOCKET_URL =
   API_BASE_URL && !IS_VERCEL ? API_BASE_URL.replace(/\/api\/?$/, "") : "";
 
 let socket: Socket | null = null;
-let onlineUsers: string[] = [];
-const listeners = new Set<(users: string[]) => void>();
-
-export const getOnlineUsers = () => onlineUsers;
-
-export const subscribeOnlineUsers = (callback: (users: string[]) => void) => {
-  listeners.add(callback);
-  callback(onlineUsers);
-  return () => {
-    listeners.delete(callback);
-  };
-};
 
 export const getSocket = (): Socket | null => {
   if (IS_VERCEL) {
@@ -50,12 +38,6 @@ export const getSocket = (): Socket | null => {
         "[Socket] Connection failed (expected in serverless):",
         err.message,
       );
-    });
-
-    // 실시간 온라인 유저 업데이트 수신
-    socket.on("get_online_users", (users: string[]) => {
-      onlineUsers = users;
-      listeners.forEach((listener) => listener(users));
     });
   }
   return socket;

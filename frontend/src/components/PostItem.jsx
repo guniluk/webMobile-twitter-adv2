@@ -52,7 +52,7 @@ export const PostItem = ({ post }) => {
 
   return (
     <>
-      <article className="p-4 transition duration-200 border-b cursor-pointer bg-slate-900/10 border-slate-800 hover:bg-slate-900/30">
+      <article className="p-4 transition duration-200 border-b cursor-pointer bg-base-100 border-base-300 hover:bg-base-200/50">
         <div className="flex gap-3">
           {/* User Avatar */}
           <div
@@ -70,13 +70,13 @@ export const PostItem = ({ post }) => {
                 onClick={handleGoToProfile}
                 className="flex items-center gap-1.5 min-w-0 hover:underline cursor-pointer"
               >
-                <span className="text-sm font-bold text-white truncate max-w-35 md:max-w-none">
+                <span className="text-sm font-bold text-base-content truncate max-w-35 md:max-w-none">
                   {fullName}
                 </span>
-                <span className="text-xs truncate text-slate-500 max-w-25 md:max-w-none">
+                <span className="text-xs truncate text-base-content/60 max-w-25 md:max-w-none">
                   @{post.user?.username}
                 </span>
-                <span className="text-xs text-slate-650 shrink-0">
+                <span className="text-xs text-base-content/55 shrink-0">
                   • {timeAgo}
                 </span>
               </div>
@@ -84,7 +84,7 @@ export const PostItem = ({ post }) => {
               {isOwnPost && (
                 <button
                   onClick={handleDelete}
-                  className="text-red-500/80 hover:text-red-400 p-1.5 rounded-full hover:bg-red-500/10 active:scale-95 transition"
+                  className="text-error/80 hover:text-error p-1.5 rounded-full hover:bg-error/10 active:scale-95 transition"
                   title="삭제"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -94,14 +94,14 @@ export const PostItem = ({ post }) => {
 
             {/* Post Content */}
             {post.content && (
-              <p className="mb-3 text-sm leading-relaxed whitespace-pre-wrap text-slate-200">
+              <p className="mb-3 text-sm leading-relaxed whitespace-pre-wrap text-base-content">
                 {post.content}
               </p>
             )}
 
             {/* Post Image */}
             {post.image && (
-              <div className="mb-3 overflow-hidden border rounded-2xl border-slate-800 max-h-96">
+              <div className="mb-3 overflow-hidden border rounded-2xl border-base-300 max-h-96">
                 <img
                   src={post.image}
                   alt="Post attachment"
@@ -111,15 +111,15 @@ export const PostItem = ({ post }) => {
             )}
 
             {/* Action Row */}
-            <div className="flex items-center justify-between max-w-md mt-2 text-slate-500">
+            <div className="flex items-center justify-between max-w-md mt-2 text-base-content/65">
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   setCommentModalOpen(true);
                 }}
-                className="flex items-center gap-2 transition hover:text-sky-500 group"
+                className="flex items-center gap-2 transition hover:text-primary group"
               >
-                <span className="p-2 rounded-full group-hover:bg-sky-500/10">
+                <span className="p-2 rounded-full group-hover:bg-primary/10">
                   <MessageCircle className="w-4 h-4" />
                 </span>
                 <span className="text-xs">
@@ -127,8 +127,8 @@ export const PostItem = ({ post }) => {
                 </span>
               </button>
 
-              <button className="flex items-center gap-2 transition hover:text-green-500 group">
-                <span className="p-2 rounded-full group-hover:bg-green-500/10">
+              <button className="flex items-center gap-2 transition hover:text-success group">
+                <span className="p-2 rounded-full group-hover:bg-success/10">
                   <Repeat2 className="h-4.5 w-4.5" />
                 </span>
                 <span className="text-xs">0</span>
@@ -137,10 +137,10 @@ export const PostItem = ({ post }) => {
               <button
                 onClick={handleLike}
                 className={`flex items-center gap-2 transition group ${
-                  isLiked ? "text-pink-500" : "hover:text-pink-500"
+                  isLiked ? "text-error" : "hover:text-error"
                 }`}
               >
-                <span className={`p-2 rounded-full group-hover:bg-pink-500/10`}>
+                <span className={`p-2 rounded-full group-hover:bg-error/10`}>
                   <Heart
                     className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`}
                   />
@@ -152,10 +152,10 @@ export const PostItem = ({ post }) => {
 
               <button
                 onClick={handleShare}
-                className="flex items-center gap-2 transition hover:text-sky-500 group"
+                className="flex items-center gap-2 transition hover:text-primary group"
                 title="공유하기"
               >
-                <span className="p-2 rounded-full group-hover:bg-sky-500/10">
+                <span className="p-2 rounded-full group-hover:bg-primary/10">
                   <Share className="w-4 h-4" />
                 </span>
               </button>

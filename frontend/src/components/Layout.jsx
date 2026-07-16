@@ -83,21 +83,21 @@ export const Layout = ({ children }) => {
   }, [isDragging, handleMouseMove, handleMouseUp, onlineWidth]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex justify-center w-full">
+    <div className="min-h-screen bg-base-100 text-base-content flex justify-center w-full">
       <div className="flex w-full max-w-screen-2xl relative pb-16 md:pb-0 px-2 sm:px-4">
         {/* Left Column: Sidebar */}
         <Sidebar />
 
-        {/* Middle Column: Main Content (max-w-2xl 제한을 풀어 가로로 시원하게 확장) */}
-        <main className="flex-1 border-r border-slate-800 min-h-screen min-w-0 bg-slate-950/10">
+        {/* Middle Column: Main Content */}
+        <main className="flex-1 border-r border-base-300 min-h-screen min-w-0 bg-base-100">
           {children}
         </main>
 
-        {/* Drag Resizable Handle (0px일 때도 잡고 늘릴 수 있게 z-index 및 얇은 여백 지정) */}
+        {/* Drag Resizable Handle */}
         <div
           onMouseDown={handleMouseDown}
-          className={`hidden lg:block w-2 hover:bg-sky-500/50 active:bg-sky-500 cursor-col-resize shrink-0 transition duration-150 z-30 relative ${
-            isDragging ? 'bg-sky-500' : 'bg-slate-850/60'
+          className={`hidden lg:block w-2 hover:bg-primary/40 active:bg-primary cursor-col-resize shrink-0 transition duration-150 z-30 relative ${
+            isDragging ? 'bg-primary' : 'bg-base-300/60'
           }`}
           style={{
             marginRight: '-4px',
@@ -111,4 +111,5 @@ export const Layout = ({ children }) => {
       </div>
     </div>
   );
+
 };

@@ -1,19 +1,16 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth, UserButton } from "@clerk/clerk-react";
-import { Home, Search, Bell, Mail, User, LogOut } from "lucide-react";
-
-const TwitterIcon = (props) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
-  </svg>
-);
+import { Home, Search, Bell, Mail, User, LogOut, Palette } from "lucide-react";
 import { useCurrentUser } from "../hooks/useUserProfile";
 import { Avatar } from "./Avatar";
+import { useThemeStore, THEMES } from "../store/useThemeStore";
+import { TwitterIcon } from "./TwitterIcon";
 
 export const Sidebar = () => {
   const { signOut } = useAuth();
   const navigate = useNavigate();
   const { data: currentUser } = useCurrentUser();
+  const { theme, setTheme } = useThemeStore();
 
   const menuItems = [
     { name: "홈", path: "/", icon: Home },
@@ -35,24 +32,26 @@ export const Sidebar = () => {
   };
 
   return (
-    <aside className="fixed bottom-0 left-0 z-20 flex w-full py-2 border-t border-slate-800 bg-slate-900/90 backdrop-blur-md md:sticky md:top-0 md:bottom-auto md:h-screen md:w-48 lg:w-56 xl:w-64 md:flex-col md:border-t-0 md:border-r md:py-6 md:px-4">
+    <aside className="fixed bottom-0 left-0 z-20 flex w-full py-2 border-t border-base-300 bg-base-100/90 backdrop-blur-md md:sticky md:top-0 md:bottom-auto md:h-screen md:w-48 lg:w-56 xl:w-64 md:flex-col md:border-t-0 md:border-r md:py-6 md:px-4">
       {/* Logo */}
       <div className="items-center hidden gap-3 px-3 mb-8 md:flex">
-        <TwitterIcon className="w-8 h-8 text-sky-500" />
-        <span className="text-xl font-black tracking-wider text-sky-500">
+        <TwitterIcon className="w-8 h-8 text-primary" />
+        <span className="text-xl font-black tracking-wider text-primary">
           Twit-clone
         </span>
       </div>
 
       {/* Nav Links */}
-      <nav className="flex justify-around w-full md:flex-col md:gap-2 md:justify-start">
+      <nav className="flex justify-around w-full md:flex-col md:gap-1 md:justify-start">
         {menuItems.map((item) => (
           <NavLink
             key={item.name}
             to={item.path}
             className={({ isActive }) =>
-              `flex items-center gap-4 px-4 py-3 rounded-full text-base font-bold transition-all duration-200 hover:bg-slate-800 ${
-                isActive ? "text-sky-500" : "text-slate-350"
+              `flex items-center gap-4 px-4 py-3 rounded-full text-base font-bold transition-all duration-200 ${
+                isActive
+                  ? "text-primary bg-primary/10"
+                  : "text-base-content hover:bg-base-200"
               }`
             }
           >
@@ -60,27 +59,93 @@ export const Sidebar = () => {
             <span className="hidden md:inline">{item.name}</span>
           </NavLink>
         ))}
+      </nav>
 
-        {/* Logout (Desktop Only) */}
+      {/* Theme Selector (Desktop Only) */}
+      <div className="hidden mt-auto md:block">
+        {/* 테마 선택 드롭다운 */}
+        <div className="dropdown dropdown-top w-full">
+          <div
+            tabIndex={0}
+            role="button"
+            className="flex items-center w-full gap-3 px-4 py-3 rounded-full font-semibold text-base-content hover:bg-base-200 transition-all duration-200 cursor-pointer"
+          >
+            <Palette className="w-5 h-5 shrink-0 text-primary" />
+            <div className="hidden md:flex flex-col items-start">
+              <span className="text-sm font-bold leading-tight">테마 변경</span>
+              <span className="text-xs text-base-content/60 leading-tight">
+                {THEMES.find((t) => t.id === theme)?.labelKo ?? theme}
+              </span>
+            </div>
+          </div>
+
+          {/* 드롭다운 메뉴 */}
+          <ul
+            tabIndex={0}
+            className="dropdown-content menu p-2 shadow-xl bg-base-200 rounded-2xl w-56 mb-2 border border-base-300 z-50"
+          >
+            <li className="menu-title px-2 py-1">
+              <span className="text-xs font-bold text-base-content/50 uppercase tracking-widest">
+                테마 선택
+              </span>
+            </li>
+            {THEMES.map((t) => (
+              <li key={t.id}>
+                <button
+                  onClick={() => setTheme(t.id)}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl w-full text-left transition-all duration-150 ${
+                    theme === t.id
+                      ? "bg-primary text-primary-content font-bold"
+                      : "hover:bg-base-300 text-base-content"
+                  }`}
+                >
+                  {/* 컬러 프리뷰 스와치 */}
+                  <span className="flex gap-1 shrink-0">
+                    <span
+                      className="w-3 h-3 rounded-full border border-white/20"
+                      style={{ backgroundColor: t.preview.bg }}
+                    />
+                    <span
+                      className="w-3 h-3 rounded-full border border-white/20"
+                      style={{ backgroundColor: t.preview.primary }}
+                    />
+                    <span
+                      className="w-3 h-3 rounded-full border border-white/20"
+                      style={{ backgroundColor: t.preview.text }}
+                    />
+                  </span>
+                  <span className="text-sm font-semibold">
+                    {t.emoji} {t.labelKo}
+                  </span>
+                  {theme === t.id && (
+                    <span className="ml-auto text-xs opacity-80">✓</span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Logout */}
         <button
           onClick={handleSignOut}
-          className="items-center hidden w-full gap-4 px-4 py-3 mt-auto text-base font-bold text-red-400 transition-all duration-200 rounded-full hover:bg-slate-800/50 hover:text-red-300 md:flex"
+          className="flex items-center w-full gap-4 px-4 py-3 text-base font-bold text-error transition-all duration-200 rounded-full hover:bg-error/10 hover:text-error"
         >
           <LogOut className="w-6 h-6 shrink-0" />
           <span>로그아웃</span>
         </button>
-      </nav>
+      </div>
 
       {/* User profile section in Sidebar (Desktop Only) */}
       {currentUser && (
-        <div className="items-center justify-between hidden px-2 pt-4 mt-4 border-t border-slate-800 md:flex">
+        <div className="items-center justify-between hidden px-2 pt-4 mt-4 border-t border-base-300 md:flex">
           <div className="flex items-center gap-3">
             <Avatar user={currentUser} size="h-10 w-10" />
             <div className="flex flex-col">
-              <span className="text-sm font-bold text-white truncate max-w-30">
+              <span className="text-sm font-bold text-base-content truncate max-w-30">
                 {currentUser.firstName} {currentUser.lastName}
               </span>
-              <span className="text-xs truncate text-slate-500 max-w-30">
+              <span className="text-xs truncate text-base-content/60 max-w-30">
                 @{currentUser.username}
               </span>
             </div>

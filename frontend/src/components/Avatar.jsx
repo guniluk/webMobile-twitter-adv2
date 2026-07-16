@@ -30,12 +30,12 @@ export const Avatar = ({
       <img
         src={imageUrl}
         alt={user?.username ? `${user.username}'s avatar` : 'avatar'}
-        className="h-full w-full rounded-full object-cover border border-slate-800/80"
+        className="h-full w-full rounded-full object-cover border border-base-300"
       />
       {showStatus && user?._id && (
         <span 
-          className={`absolute ${badgeOffset} ${badgeSize} rounded-full border-slate-950 transition-all duration-300 ${
-            isOnline ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]' : 'bg-slate-500'
+          className={`absolute ${badgeOffset} ${badgeSize} rounded-full border-base-100 transition-all duration-300 ${
+            isOnline ? 'bg-success shadow-[0_0_8px_rgba(34,197,94,0.6)]' : 'bg-base-300'
           }`}
           title={isOnline ? '온라인' : '오프라인'}
         />

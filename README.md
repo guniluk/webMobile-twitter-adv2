@@ -236,4 +236,24 @@ sequenceDiagram
 * 📡 [Socket.io 실시간 통신 및 알림 아키텍처 가이드](file:///Users/guniluk/Desktop/CODING/webMobile-twitter-adv/socket.io.md)
 * 🚀 [Vercel 백엔드 서버리스 배포 설정 가이드](file:///Users/guniluk/Desktop/CODING/webMobile-twitter-adv/vercel_deployment.md)
 
+---
+
+## ✨ 프로젝트 리팩토링 및 아키텍처 개선 사항 (Refactoring & Architecture)
+
+최근 풀스택 코드의 결합도와 성능, 견고함을 높이기 위해 대대적인 구조 리팩토링이 진행되었습니다.
+
+### 1) 📦 공통 모듈 분리 및 중복 제거
+*   **공통 `TwitterIcon` 분리**: 기존에 `Sidebar.jsx`와 `Auth.jsx`에 각각 하드코딩 형태로 중복 정의되어 있던 SVG 아이콘 로직을 **[`TwitterIcon.jsx`](file:///Users/guniluk/Desktop/CODING/webMobile-twitter-adv/frontend/src/components/TwitterIcon.jsx)** 공통 컴포넌트로 독립시켜 모듈 재사용성을 극대화하였습니다.
+
+### 2) 🔄 일관성 있는 소켓(Socket) 및 상태 관리 생명주기 제어
+*   **수동 리스너 패턴 제거**: `socket.js` 모듈 내에서 수동으로 옵저버 패턴(`listeners` Set 객체, `subscribeOnlineUsers`)을 구현해 다중 구독 시 발생하던 리스너 누수 가능성을 완전히 제거하고, 순수 소켓 인스턴스 싱글톤만 제공하게 변경했습니다.
+*   **중앙 집중식 이벤트 바인딩**: 
+    *   **웹 (Web)**: 리액트 및 소켓의 단일 진입점인 **[`SocketConnectionHandler.jsx`](file:///Users/guniluk/Desktop/CODING/webMobile-twitter-adv/frontend/src/components/SocketConnectionHandler.jsx)**의 `useEffect` 생명주기 내에서 `get_online_users` 이벤트를 직접 핸들링하도록 통합하였습니다. 소켓 변경 시 Zustand 스토어(`useOnlineStore.setOnlineIds`)로 상태가 안전하게 분배됩니다.
+    *   **모바일 (Mobile)**: 개별 `UserAvatar.tsx`에서 소켓을 직접 다중 구독하던 비효율적인 구조를 제거하고, 중앙의 **[`ChatContext.tsx`](file:///Users/guniluk/Desktop/CODING/webMobile-twitter-adv/mobile/context/ChatContext.tsx)**에서 단일 이벤트 리스너를 수립한 뒤, Context를 통해 모든 하위 컴포넌트에 안전하게 온라인 상태를 공유하도록 변경하여 앱 부하를 획기적으로 낮췄습니다.
+
+### 3) 🚀 API 429 (Too Many Requests) 에러 방지 튜닝
+*   **백엔드 Rate Limit 완화**: 백엔드 전역 보안 필터인 **[`arcjet.js`](file:///Users/guniluk/Desktop/CODING/webMobile-twitter-adv/backend/src/config/arcjet.js)**의 Token Bucket 용량을 상향(`capacity: 50`, `refillRate: 30`)하여 화면 전환이나 새로고침 시 빈번하게 발생하는 API 차단 오동작을 완화했습니다.
+*   **프론트엔드 API 캐싱 튜닝**: 알림 데이터를 리페치하는 쿼리에 **`staleTime: 5000` (5초)** 캐싱 시간을 적용하여, 단시간 내 탭 이동이나 마운트 시 중복 API 요청이 나가는 현상을 원천적으로 차단했습니다.
+
 [⬆️ 처음 목록으로 이동](#-목차)
+

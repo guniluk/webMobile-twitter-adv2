@@ -12,9 +12,9 @@ export const aj = arcjet({
     }),
     tokenBucket({
       mode: "LIVE",
-      refillRate: 10, //10 requests per interval
-      interval: 10, //10 seconds
-      capacity: 15, // 15 requests max
+      refillRate: 30, // 30 requests per interval
+      interval: 10,   // 10 seconds
+      capacity: 50,   // 50 requests max
     }),
   ],
 });

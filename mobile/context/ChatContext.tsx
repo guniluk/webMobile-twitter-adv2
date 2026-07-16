@@ -11,6 +11,7 @@ interface ChatContextProps {
   setActiveChatId: (id: string | null) => void;
   newChatRecipient: any | null;
   setNewChatRecipient: (recipient: any | null) => void;
+  onlineUsers: string[];
 }
 
 const ChatContext = createContext<ChatContextProps | undefined>(undefined);
@@ -18,6 +19,7 @@ const ChatContext = createContext<ChatContextProps | undefined>(undefined);
 export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [newChatRecipient, setNewChatRecipient] = useState<any | null>(null);
+  const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
   const [notification, setNotification] = useState<{
     senderName: string;
     text: string;
@@ -44,13 +46,17 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
-    if (!isSignedIn || !currentUser?._id) return;
+    if (!isSignedIn || !currentUser?._id) {
+      setOnlineUsers([]);
+      return;
+    }
 
     const s = getSocket();
     if (!s) return;
 
     const notificationEvent = `new_message_notification_${currentUser._id}`;
 
+    // 1. 알림 리스너
     const handleNotification = (data: { roomId: string; message: any }) => {
       console.log("[SocketContext] Received notification:", data);
       
@@ -77,7 +83,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
           friction: 5,
         }).start();
 
-        // 4초 후 자동 닫힘 (useRef를 사용하여 이전 타이머 안전하게 정리)
+        // 4초 후 자동 닫힘
         if (autoHideTimerRef.current) {
           clearTimeout(autoHideTimerRef.current);
         }
@@ -87,10 +93,18 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     };
 
+    // 2. 온라인 유저 갱신 리스너
+    const handleOnlineUsers = (users: string[]) => {
+      setOnlineUsers(users);
+    };
+
     s.on(notificationEvent, handleNotification);
+    s.on("get_online_users", handleOnlineUsers);
     
     return () => {
       s.off(notificationEvent, handleNotification);
+      s.off("get_online_users", handleOnlineUsers);
+      setOnlineUsers([]);
       if (autoHideTimerRef.current) {
         clearTimeout(autoHideTimerRef.current);
       }
@@ -115,6 +129,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setActiveChatId,
         newChatRecipient,
         setNewChatRecipient,
+        onlineUsers,
       }}
     >
       {children}

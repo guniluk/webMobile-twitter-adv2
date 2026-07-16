@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { View, Image } from 'react-native';
-import { subscribeOnlineUsers } from '../utils/socket';
+import { useChat } from '../context/ChatContext';
 
 interface UserAvatarProps {
   uri: string;
@@ -15,18 +15,10 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   size = 40,
   showStatus = true,
 }) => {
-  const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
-
-  useEffect(() => {
-    if (!userId || !showStatus) return;
-
-    const unsubscribe = subscribeOnlineUsers((users) => {
-      setOnlineUsers(users);
-    });
-    return () => unsubscribe();
-  }, [userId, showStatus]);
-
+  // 개별 리스너 대신 ChatContext의 중앙 리스트를 구독하여 비일관성 제거 및 부하 절감
+  const { onlineUsers } = useChat();
   const isOnline = userId ? onlineUsers.includes(userId) : false;
+  
   // 아바타 크기에 비례하여 뱃지 및 테두리 크기 조절
   const badgeSize = Math.max(6, Math.round(size * 0.28));
 

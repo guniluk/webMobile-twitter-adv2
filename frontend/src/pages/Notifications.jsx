@@ -21,15 +21,15 @@ export default function Notifications() {
   const getNotificationIcon = (type) => {
     switch (type) {
       case "follow":
-        return <UserPlus className="w-5 h-5 fill-current text-sky-500" />;
+        return <UserPlus className="w-5 h-5 fill-current text-primary" />;
       case "like":
-        return <Heart className="w-5 h-5 text-pink-500 fill-current" />;
+        return <Heart className="w-5 h-5 text-error fill-current" />;
       case "comment":
         return (
-          <MessageCircle className="w-5 h-5 text-green-500 fill-current" />
+          <MessageCircle className="w-5 h-5 text-success fill-current" />
         );
       default:
-        return <Bell className="w-5 h-5 text-slate-500" />;
+        return <Bell className="w-5 h-5 text-base-content/40" />;
     }
   };
 
@@ -57,28 +57,28 @@ export default function Notifications() {
   return (
     <Layout>
       {/* Sticky Header */}
-      <header className="sticky top-0 z-10 flex items-center justify-between px-4 py-4 border-b bg-slate-950/70 border-slate-800 backdrop-blur-md">
-        <h1 className="text-xl font-black text-white">알림</h1>
+      <header className="sticky top-0 z-10 flex items-center justify-between px-4 py-4 border-b bg-base-100/80 border-base-300 backdrop-blur-md">
+        <h1 className="text-xl font-black text-base-content">알림</h1>
       </header>
 
       {/* Notifications List */}
       <div className="pb-12">
         {isLoading ? (
           <div className="flex justify-center py-20">
-            <span className="loading loading-spinner loading-lg text-sky-500"></span>
+            <span className="loading loading-spinner loading-lg text-primary"></span>
           </div>
         ) : notifications.length === 0 ? (
           <div className="px-4 py-32 text-center">
-            <Bell className="w-12 h-12 mx-auto mb-4 text-slate-700" />
-            <p className="mb-1 font-bold text-slate-500">
+            <Bell className="w-12 h-12 mx-auto mb-4 text-base-content/20" />
+            <p className="mb-1 font-bold text-base-content/40">
               알림이 비어 있습니다.
             </p>
-            <p className="text-xs text-slate-650">
+            <p className="text-xs text-base-content/30">
               활동이 시작되면 여기에 알림이 표시됩니다.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-800">
+          <div className="divide-y divide-base-300">
             {notifications.map((notification) => {
               const fromUser = notification.from || {};
               const fullName =
@@ -90,7 +90,7 @@ export default function Notifications() {
                 <div
                   key={notification._id}
                   onClick={() => handleRowClick(notification)}
-                  className="flex items-start gap-4 p-4 transition duration-200 cursor-pointer hover:bg-slate-900/30 group"
+                  className="flex items-start gap-4 p-4 transition duration-200 cursor-pointer hover:bg-base-200/50 group"
                 >
                   {/* Icon Column */}
                   <div className="pt-1 shrink-0">
@@ -101,15 +101,15 @@ export default function Notifications() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1.5">
                       <Avatar user={fromUser} size="h-7 w-7" />
-                      <span className="text-sm font-bold text-white truncate max-w-30 md:max-w-none">
+                      <span className="text-sm font-bold text-base-content truncate max-w-30 md:max-w-none">
                         {fullName}
                       </span>
-                      <span className="text-[10px] text-slate-500 shrink-0">
+                      <span className="text-[10px] text-base-content/60 shrink-0">
                         {formatTimeAgo(notification.createdAt)}
                       </span>
                     </div>
 
-                    <p className="text-sm font-medium leading-relaxed text-slate-300">
+                    <p className="text-sm font-medium leading-relaxed text-base-content/80">
                       {getNotificationText(notification, fullName)}
                     </p>
 
@@ -117,8 +117,8 @@ export default function Notifications() {
                     {notification.type === "comment" && (
                       <div className="mt-3 space-y-2">
                         {notification.post && notification.post.content && (
-                          <div className="p-3 text-xs bg-slate-900/40 rounded-2xl border-l-3 border-slate-700 text-slate-400">
-                            <span className="block font-bold text-slate-500 mb-1 text-[10px] uppercase tracking-wider">
+                          <div className="p-3 text-xs bg-base-200 rounded-2xl border-l-4 border-base-300 text-base-content/85">
+                            <span className="block font-bold text-base-content/60 mb-1 text-[10px] uppercase tracking-wider">
                               원본 게시글
                             </span>
                             <p className="line-clamp-2">
@@ -128,8 +128,8 @@ export default function Notifications() {
                         )}
                         {notification.comment &&
                           notification.comment.content && (
-                            <div className="p-3 text-sm border bg-sky-500/5 rounded-2xl border-sky-500/10 text-slate-200">
-                              <span className="block font-bold text-sky-400 mb-1 text-[10px] uppercase tracking-wider">
+                            <div className="p-3 text-sm border bg-primary/5 rounded-2xl border-primary/10 text-base-content">
+                              <span className="block font-bold text-primary mb-1 text-[10px] uppercase tracking-wider">
                                 남긴 답글
                               </span>
                               <p className="leading-relaxed whitespace-pre-wrap">
@@ -144,11 +144,11 @@ export default function Notifications() {
                     {notification.type === "like" &&
                       notification.post &&
                       notification.post.content && (
-                        <div className="p-3 mt-3 text-xs border bg-pink-500/5 rounded-2xl border-pink-500/10 text-slate-400">
-                          <span className="block font-bold text-pink-400 mb-1 text-[10px] uppercase tracking-wider">
+                        <div className="p-3 mt-3 text-xs border bg-error/5 rounded-2xl border-error/10 text-base-content/60">
+                          <span className="block font-bold text-error mb-1 text-[10px] uppercase tracking-wider">
                             좋아요한 게시글
                           </span>
-                          <p className="line-clamp-3 text-[13px] text-slate-300 leading-relaxed mt-1">
+                          <p className="line-clamp-3 text-[13px] text-base-content/85 leading-relaxed mt-1">
                             {notification.post.content}
                           </p>
                         </div>
@@ -158,7 +158,7 @@ export default function Notifications() {
                   {/* Delete Button */}
                   <button
                     onClick={(e) => handleDelete(e, notification._id)}
-                    className="text-slate-650 hover:text-red-500 p-1.5 rounded-full hover:bg-slate-800 transition md:opacity-0 group-hover:opacity-100"
+                    className="text-base-content/50 hover:text-error p-1.5 rounded-full hover:bg-base-200 transition md:opacity-0 group-hover:opacity-100"
                     title="삭제"
                   >
                     <Trash2 className="w-4 h-4" />
